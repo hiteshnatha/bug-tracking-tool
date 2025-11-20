@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+</head>
+<body>
+  <canvas id="canvas16" width="16" height="16"></canvas>
+  <canvas id="canvas48" width="48" height="48"></canvas>
+  <canvas id="canvas128" width="128" height="128"></canvas>
+  
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      
+      ctx.fillStyle = '#0066cc';
+      ctx.fillRect(0, 0, size, size);
+      
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${size * 0.6}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('B', size / 2, size / 2);
+    }
+    
+    ['canvas16', 'canvas48', 'canvas128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+    
+    console.log('Icons generated. Right-click each canvas and "Save image as" to download.');
+  </script>
+</body>
+</html>

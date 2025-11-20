@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annotate Screenshot</title>
+  <link rel="stylesheet" href="annotation.css">
+</head>
+<body>
+  <div class="annotation-container">
+    <div class="toolbar">
+      <button id="selectTool" class="tool-btn active" title="Select">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l7 14 3-7 7-3z" fill="currentColor"/></svg>
+      </button>
+      <button id="highlightTool" class="tool-btn" title="Highlight">
+        <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="8" width="14" height="4" fill="currentColor" opacity="0.5"/></svg>
+      </button>
+      <button id="arrowTool" class="tool-btn" title="Arrow">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h12M12 6l4 4-4 4" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+      </button>
+      <button id="textTool" class="tool-btn" title="Text">
+        <svg width="20" height="20" viewBox="0 0 20 20"><text x="5" y="15" font-size="14" fill="currentColor">T</text></svg>
+      </button>
+      <button id="redactTool" class="tool-btn" title="Redact">
+        <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="currentColor"/></svg>
+      </button>
+      <div class="separator"></div>
+      <input type="color" id="colorPicker" value="#ff0000" title="Color">
+      <button id="undoBtn" class="tool-btn" title="Undo">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M8 10h8M8 10l3-3M8 10l3 3M8 10c0-3 2-5 5-5" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+      </button>
+      <button id="clearBtn" class="tool-btn" title="Clear All">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="separator"></div>
+      <button id="nextBtn" class="primary-btn">Next: Report Bug</button>
+      <button id="cancelBtn" class="secondary-btn">Cancel</button>
+    </div>
+    
+    <div class="canvas-container">
+      <canvas id="annotationCanvas"></canvas>
+    </div>
+    
+    <div id="bugReportForm" class="bug-report-form hidden">
+      <div class="form-container">
+        <h2>Report Bug</h2>
+        
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input type="text" id="title" required placeholder="Brief description of the issue">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="projectCode">Project Code *</label>
+            <input type="text" id="projectCode" required placeholder="e.g., PTC AP">
+          </div>
+          
+          <div class="form-group">
+            <label for="priority">Priority *</label>
+            <select id="priority" required>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea id="description" rows="4" required placeholder="Detailed description of the bug"></textarea>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="milestone">Milestone</label>
+            <input type="text" id="milestone" placeholder="e.g., PTC_AP_Bug_Tracking">
+          </div>
+          
+          <div class="form-group">
+            <label for="module">Module</label>
+            <input type="text" id="module" placeholder="e.g., Goods Receipt">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Blocked">Blocked</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="efforts">Efforts (hours)</label>
+            <input type="number" id="efforts" value="100" min="0">
+          </div>
+        </div>
+        
+        <div class="metadata-preview">
+          <h3>Captured Metadata</h3>
+          <div id="metadataDisplay"></div>
+        </div>
+        
+        <div class="form-actions">
+          <button id="submitBtn" class="primary-btn">Submit Bug Report</button>
+          <button id="backBtn" class="secondary-btn">Back to Screenshot</button>
+          <button id="cancelFormBtn" class="secondary-btn">Cancel</button>
+        </div>
+        
+        <div id="statusMessage" class="status-message hidden"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="screenshot.js"></script>
+</body>
+</html>

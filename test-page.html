@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Reporter Extension - Test Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    h1 {
+      color: #2d3748;
+      margin-bottom: 12px;
+      font-size: 36px;
+    }
+    
+    .subtitle {
+      color: #718096;
+      margin-bottom: 32px;
+      font-size: 18px;
+    }
+    
+    .section {
+      margin-bottom: 32px;
+    }
+    
+    h2 {
+      color: #2d3748;
+      margin-bottom: 16px;
+      font-size: 24px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    
+    .instructions {
+      background: #f7fafc;
+      border-left: 4px solid #0066cc;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+    
+    .instructions ol {
+      margin-left: 20px;
+      color: #4a5568;
+      line-height: 1.8;
+    }
+    
+    .instructions li {
+      margin-bottom: 8px;
+    }
+    
+    kbd {
+      background: #2d3748;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: monospace;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    
+    .feature-card {
+      background: #f7fafc;
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-card h3 {
+      color: #0066cc;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    
+    .feature-card p {
+      color: #4a5568;
+      line-height: 1.6;
+    }
+    
+    .test-area {
+      background: #fff5f5;
+      border: 2px dashed #fc8181;
+      padding: 32px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    
+    .test-area h3 {
+      color: #c53030;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+    
+    .test-area p {
+      color: #742a2a;
+      margin-bottom: 16px;
+    }
+    
+    .code-block {
+      background: #2d3748;
+      color: #68d391;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+    
+    .warning {
+      background: #fffaf0;
+      border-left: 4px solid #ed8936;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    
+    .warning strong {
+      color: #c05621;
+    }
+    
+    .warning p {
+      color: #744210;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🐛 Bug Reporter Extension</h1>
+    <p class="subtitle">Test page for the Chrome extension</p>
+    
+    <div class="section">
+      <h2>Installation Instructions</h2>
+      <div class="instructions">
+        <ol>
+          <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
+          <li>Enable "Developer mode" using the toggle in the top right</li>
+          <li>Click "Load unpacked" button</li>
+          <li>Select the extension directory (the folder containing manifest.json)</li>
+          <li>The Bug Reporter extension should now appear in your extensions list</li>
+          <li>Click the extension icon to configure your API settings</li>
+        </ol>
+      </div>
+      
+      <div class="warning">
+        <strong>⚠️ Icon Setup Required</strong>
+        <p>Before loading the extension, you need to create icon files. See the README.md for instructions on creating the required icon files (icon16.png, icon48.png, icon128.png).</p>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>How to Use</h2>
+      <div class="instructions">
+        <ol>
+          <li>Configure your API token and owner information in the extension popup</li>
+          <li>Navigate to any webpage (including this one)</li>
+          <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> (Windows/Linux) or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> (Mac)</li>
+          <li>The page will be captured and the annotation interface will appear</li>
+          <li>Use the toolbar to annotate the screenshot (highlight, arrows, text, redaction)</li>
+          <li>Click "Next: Report Bug" to fill out the bug report form</li>
+          <li>Submit the bug report to your API endpoint</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>📸 Screenshot Capture</h3>
+          <p>Instantly capture the current page with a keyboard shortcut</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>✏️ Annotation Tools</h3>
+          <p>Highlight, draw arrows, add text, and redact sensitive information</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>📊 Auto Metadata</h3>
+          <p>Automatically captures URL, timestamp, browser info, and screen resolution</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>🚀 Direct Submission</h3>
+          <p>Submit bug reports directly to your API endpoint with all data</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>🌐 Universal</h3>
+          <p>Works on any website without restrictions</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>🔒 Secure</h3>
+          <p>API tokens stored securely in Chrome's sync storage</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Test Area</h2>
+      <div class="test-area">
+        <h3>Try the Extension Here!</h3>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> to start capturing a bug report on this page</p>
+        <p style="margin-top: 20px; color: #742a2a;">
+          This is a test area with some sample content that you can annotate. 
+          Try highlighting this text, adding arrows, or redacting sensitive information!
+        </p>
+        <div class="code-block">
+          Sample code that might contain a bug:<br>
+          function calculateTotal(items) {<br>
+          &nbsp;&nbsp;return items.reduce((sum, item) => sum + item.price, 0);<br>
+          }
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Configuration</h2>
+      <div class="instructions">
+        <p style="margin-bottom: 16px; color: #4a5568; line-height: 1.6;">
+          Before using the extension, configure the following settings by clicking the extension icon:
+        </p>
+        <ul style="margin-left: 20px; color: #4a5568; line-height: 1.8;">
+          <li><strong>API Token:</strong> Your Bearer token for API authentication</li>
+          <li><strong>API Endpoint:</strong> The URL where bug reports will be submitted (default provided)</li>
+          <li><strong>Owner Email:</strong> Your email address</li>
+          <li><strong>Owner Name:</strong> Your first and last name</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Reporter Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <h1>Bug Reporter</h1>
+      <p class="version">v1.0.0</p>
+    </div>
+    
+    <div class="content">
+      <div class="info-section">
+        <h2>Quick Start</h2>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> (or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> on Mac) to capture and report a bug.</p>
+      </div>
+      
+      <div class="settings-section">
+        <h2>Settings</h2>
+        
+        <div class="form-group">
+          <label for="apiToken">API Token *</label>
+          <input type="password" id="apiToken" placeholder="Bearer token for API authentication">
+          <small>Required for submitting bug reports to your API</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="apiEndpoint">API Endpoint</label>
+          <input type="url" id="apiEndpoint" placeholder="https://sam.smartdocsgpt.io/microservices/ticket">
+          <small>Default: https://sam.smartdocsgpt.io/microservices/ticket</small>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <h3>Owner Information</h3>
+        
+        <div class="form-group">
+          <label for="ownerEmail">Owner Email *</label>
+          <input type="email" id="ownerEmail" placeholder="your.email@example.com">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ownerFirstName">First Name *</label>
+            <input type="text" id="ownerFirstName" placeholder="First Name">
+          </div>
+          
+          <div class="form-group">
+            <label for="ownerLastName">Last Name *</label>
+            <input type="text" id="ownerLastName" placeholder="Last Name">
+          </div>
+        </div>
+        
+        <button id="saveBtn" class="primary-btn">Save Settings</button>
+        
+        <div id="statusMessage" class="status-message hidden"></div>
+      </div>
+      
+      <div class="features-section">
+        <h3>Features</h3>
+        <ul>
+          <li>✓ Keyboard shortcut activation</li>
+          <li>✓ Screenshot capture</li>
+          <li>✓ Annotation tools (highlight, arrow, text, redact)</li>
+          <li>✓ Automatic metadata collection</li>
+          <li>✓ Direct API submission</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
